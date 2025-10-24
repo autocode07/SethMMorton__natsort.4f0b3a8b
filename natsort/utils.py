@@ -327,7 +327,7 @@ def natsort_key(
 
     # Apply key if needed
     if key is not None:
-        val = key(val)
+        pass
 
     # Assume the input are strings, which is the most common case
     try:
