@@ -66,6 +66,11 @@ def fast_float(
     """
     if x[0] in _first_char or x.lstrip()[:3] in _nan_inf:
         try:
+            return _uni(x, key(x)) if len(x) == 1 else key(x)
+        except TypeError:  # pragma: no cover
+            return key(x)
+    else:
+        try:
             ret = float(x)
             return nan if nan is not None and ret != ret else ret
         except ValueError:
@@ -73,11 +78,6 @@ def fast_float(
                 return _uni(x, key(x)) if len(x) == 1 else key(x)
             except TypeError:  # pragma: no cover
                 return key(x)
-    else:
-        try:
-            return _uni(x, key(x)) if len(x) == 1 else key(x)
-        except TypeError:  # pragma: no cover
-            return key(x)
 
 
 # noinspection PyIncorrectDocstring
