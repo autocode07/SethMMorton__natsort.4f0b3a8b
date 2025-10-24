@@ -533,7 +533,36 @@ def parse_path_factory(str_split: StrParser) -> PathSplitter:
     parse_string_factory
 
     """
-    return lambda x: tuple(map(str_split, path_splitter(x)))
+    def path_splitter(path):
+        import os
+        
+        # Convert to string if it's a path-like object
+        path_str = os.fspath(path) if hasattr(os, 'fspath') else str(path)
+        
+        # Split the path into components
+        components = []
+        while True:
+            head, tail = os.path.split(path_str)
+            if tail:
+                components.append(tail)
+            if not head or head == path_str:
+                if head:
+                    components.append(head)
+                break
+            path_str = head
+        
+        # Reverse to get correct order (root to leaf)
+        components.reverse()
+        
+        # Apply str_split to each component and build nested tuple
+        result = []
+        for component in components:
+            if component:  # Skip empty components
+                result.append(str_split(component))
+        
+        return tuple(result)
+    
+    return path_splitter
 
 
 def sep_inserter(iterator: Iterator[Any], sep: StrOrBytes) -> Iterator[Any]:
