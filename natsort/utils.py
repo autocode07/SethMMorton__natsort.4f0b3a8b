@@ -724,7 +724,7 @@ def final_data_transform_factory(
 
     """
     if alg & ns.UNGROUPLETTERS and alg & ns.LOCALEALPHA:
-        swap = alg & NS_DUMB and alg & ns.LOWERCASEFIRST
+        swap = alg & NS_DUMB and alg ^ ns.LOWERCASEFIRST
         transform = cast(StrToStr, methodcaller("swapcase")) if swap else _no_op
 
         def func(
