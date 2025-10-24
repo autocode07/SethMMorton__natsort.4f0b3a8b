@@ -688,11 +688,11 @@ def string_component_transform_factory(alg: NSType) -> StrTransformer:
     kwargs: Dict[str, Union[float, Callable[[str], StrOrBytes]]]
     kwargs = {"key": chain_functions(func_chain)} if func_chain else {}
     if alg & ns.FLOAT:
+        return cast(Callable[[str], StrOrBytes], partial(fast_int, **kwargs))
+    else:
         # noinspection PyTypeChecker
         kwargs["nan"] = nan_val
         return cast(Callable[[str], StrOrBytes], partial(fast_float, **kwargs))
-    else:
-        return cast(Callable[[str], StrOrBytes], partial(fast_int, **kwargs))
 
 
 def final_data_transform_factory(
