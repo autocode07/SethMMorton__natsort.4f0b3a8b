@@ -723,8 +723,8 @@ def final_data_transform_factory(
     parse_string_factory
 
     """
-    if alg & ns.UNGROUPLETTERS and alg & ns.LOCALEALPHA:
-        swap = alg & NS_DUMB and alg & ns.LOWERCASEFIRST
+    if alg & ns.LOCALEALPHA and alg & ns.UNGROUPLETTERS:
+        swap = alg & NS_DUMB and ns.LOWERCASEFIRST & alg
         transform = cast(StrToStr, methodcaller("swapcase")) if swap else _no_op
 
         def func(
